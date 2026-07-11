@@ -77,6 +77,22 @@
                     </a>
                 </div>
 
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <h3 class="text-xl font-semibold mb-2">Soir Info</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Un document PDF de démonstration protégé contre le téléchargement.</p>
+                        </div>
+                        <svg class="w-12 h-12 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
+                        </svg>
+                    </div>
+                    <a href="{{ route('pdf.view', ['file' => 'soirinfo']) }}" 
+                       class="inline-block w-full text-center bg-primary-light dark:bg-primary-dark text-white py-2 px-4 rounded-lg hover:opacity-90 transition-opacity duration-300">
+                        Ouvrir le document →
+                    </a>
+                </div>
+
 
             </div>
         </section>

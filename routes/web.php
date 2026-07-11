@@ -13,14 +13,14 @@ Route::get('/', function () {
 
 // Vue du lecteur PDF avec URL signée
 Route::get('/view-pdf/{file}', function ($file) {
-    // Génère une URL signée valable 10 minutes pour récupérer les bytes
+    // URL signée valable 5 minutes pour récupérer les bytes
     $signedUrl = URL::temporarySignedRoute('pdf.bytes', now()->addMinutes(5), ['file' => $file]);
     return view('pdf-viewer', compact('file', 'signedUrl'));
 })->name('pdf.view');
 
-// Route API qui renvoie les bytes du PDF (protégée par signature)
+// Route qui renvoie les bytes du PDF protégée avec la signature
 Route::get('/pdf-bytes/{file}', function ($file, Request $request) {
-    // Vérifie la signature
+    // Vérification de la signature
     if (!$request->hasValidSignature()) {
         abort(403, 'URL invalide ou expirée.');
     }
@@ -31,7 +31,7 @@ Route::get('/pdf-bytes/{file}', function ($file, Request $request) {
         abort(404, 'Fichier introuvable');
     }
 
-    // Retourne le PDF avec les bons headers pour empêcher le téléchargement
+    // Affichage du PDF
     return response()->file($path, [
         'Content-Type' => 'application/pdf',
         'Content-Disposition' => 'inline; filename="document.pdf"',
